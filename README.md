@@ -234,25 +234,19 @@ cd uv-demo-legacy
 
 **Step 2: Use UV immediately (no rewrite needed)**
 ```powershell
+# Init and Create venv
+uv init
+uv venv
+
 # Your existing requirements.txt still works
 uv pip install -r requirements.txt
+
+# Error - notice incompatible python version. Change python version
+uv sync
+
+uv pip install -r requirements.txt
+
 uv run python transform.py
-```
-
-**What happens:**
-- UV installs packages from `requirements.txt` (fast!)
-- No need to rewrite your dependency file
-- Get UV's speed benefit immediately
-
----
-
-**Step 3: When ready, convert to modern workflow**
-```powershell
-# Create pyproject.toml
-uv init my_project
-
-# Add existing dependencies (can copy from requirements.txt)
-uv add pandas sqlalchemy polars
 
 # Generate lock file
 uv lock
@@ -263,6 +257,7 @@ uv lock
 
 **Key insight:** No forced migration day. Use UV + `requirements.txt` now. Migrate to `pyproject.toml` + `uv.lock` later.
 
+**Step 3: Show using venv activated as VSC interpreter.
 ---
 
 
@@ -276,6 +271,7 @@ uv lock
 - ✓ **Less setup friction:** No separate `venv` activation scripts
 - ✓ **Single tool:** Replaces pip, venv, pip-tools, and poetry for 80% of teams
 - ✓ **Backwards compatible:** Works with existing `requirements.txt` and pip repos
+- ✓ **Run command with dependency lock** Imagine deploying to ephemeral server. One command ensures the environment is as per uv.lock ensuring it only runs if environment is correct.
 
 **Next steps:**
 - Install UV: https://docs.astral.sh/uv/getting-started/installation/
