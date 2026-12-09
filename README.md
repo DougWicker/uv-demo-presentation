@@ -224,7 +224,7 @@ tests/test_transform.py::test_csv_read PASSED
 
 **Before:** Clone → run `setup_venv.bat` → manually activate → run script
 
-**With UV (gradual migration):**
+**With UV (migrate before running):**
 
 **Step 1: Clone the legacy project**
 ```powershell
@@ -232,32 +232,26 @@ git clone https://github.com/DougWicker/uv-demo-legacy.git
 cd uv-demo-legacy
 ```
 
-**Step 2: Use UV immediately (no rewrite needed)**
+**Step 2: Import dependencies and sync the environment**
 ```powershell
-# Init and Create venv
 uv init
-uv venv
-
-# Your existing requirements.txt still works
-uv pip install -r requirements.txt
-
-# Error - notice incompatible python version. Change python version
-uv sync
-
-uv pip install -r requirements.txt
-
-uv run python transform.py
-
-# Generate lock file
-uv lock
-
-# Remove old requirements.txt (optional)
-# Now use: uv sync --locked
+uv add --requirements requirements.txt
+uv sync --locked
 ```
 
-**Key insight:** No forced migration day. Use UV + `requirements.txt` now. Migrate to `pyproject.toml` + `uv.lock` later.
+**What happens:**
+- `uv init` creates `pyproject.toml`
+- `uv add --requirements` imports the existing dependencies and records them in `pyproject.toml` and `uv.lock`
+- `uv sync --locked` creates `.venv` and installs the locked dependencies
 
-**Step 3: Show using venv activated as VSC interpreter.
+**Step 3: Run the migrated project**
+```powershell
+uv run python transform.py
+```
+
+**Step 4: Select the `.venv` interpreter in VS Code**
+
+**Key insight:** Existing `requirements.txt` dependencies can be imported into UV, then managed reproducibly with `pyproject.toml` and `uv.lock`.
 ---
 
 
@@ -271,7 +265,7 @@ uv lock
 - ✓ **Less setup friction:** No separate `venv` activation scripts
 - ✓ **Single tool:** Replaces pip, venv, pip-tools, and poetry for 80% of teams
 - ✓ **Backwards compatible:** Works with existing `requirements.txt` and pip repos
-- ✓ **Run command with dependency lock** Imagine deploying to ephemeral server. One command ensures the environment is as per uv.lock ensuring it only runs if environment is correct.
+- ✓ **Reproducible runs:** `uv run --locked ...` syncs the environment from `uv.lock` and fails if the lockfile is out of date.
 
 **Next steps:**
 - Install UV: https://docs.astral.sh/uv/getting-started/installation/
@@ -301,11 +295,10 @@ uv run pytest
 # DEMO 3: Migrating from requirements.txt
 git clone https://github.com/DougWicker/uv-demo-legacy.git
 cd uv-demo-legacy
-uv pip install -r requirements.txt    # Use existing file
+uv init
+uv add --requirements requirements.txt
+uv sync --locked
 uv run python transform.py
-uv init my_project                     # When ready to migrate
-uv add pandas                          # Add deps with uv add
-uv lock                                # Generate lock file
 ```
 
 ---
