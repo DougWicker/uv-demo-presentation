@@ -6,8 +6,8 @@ This folder contains your presenter notes, command reference, FAQ, and session c
 
 1. **This repo** (`uv-demo-presentation`) – Your presentation docs
 2. **Demo 1** – Create locally with `uv init` during the session (no repo needed)
-3. **Demo 2** – Clone [`uv-demo-existing`](https://github.com/YOUR-ORG/uv-demo-existing) (complete UV project)
-4. **Demo 3** – Clone [`uv-demo-legacy`](https://github.com/YOUR-ORG/uv-demo-legacy) (requirements.txt migration)
+3. **Demo 2** – Clone [`uv-demo`](https://github.com/DougWicker/uv-demo) (complete UV project)
+4. **Demo 3** – Clone [`uv-demo-legacy`](https://github.com/DougWicker/uv-demo-legacy) (requirements.txt migration)
 
 ---
 
@@ -161,8 +161,8 @@ git commit -m "Initial ETL setup"
 
 **Step 1: Clone and sync**
 ```powershell
-git clone <repo-url>
-cd etl-project
+git clone https://github.com/DougWicker/uv-demo.git
+cd uv-demo
 uv sync --locked
 ```
 
@@ -226,10 +226,17 @@ tests/test_transform.py::test_csv_read PASSED
 
 **With UV (gradual migration):**
 
-**Step 1: Use UV immediately (no rewrite needed)**
+**Step 1: Clone the legacy project**
+```powershell
+git clone https://github.com/DougWicker/uv-demo-legacy.git
+cd uv-demo-legacy
+```
+
+**Step 2: Use UV immediately (no rewrite needed)**
 ```powershell
 # Your existing requirements.txt still works
 uv pip install -r requirements.txt
+uv run python transform.py
 ```
 
 **What happens:**
@@ -239,7 +246,7 @@ uv pip install -r requirements.txt
 
 ---
 
-**Step 2: When ready, convert to modern workflow**
+**Step 3: When ready, convert to modern workflow**
 ```powershell
 # Create pyproject.toml
 uv init my_project
@@ -289,14 +296,17 @@ uv run python main.py
 uv run pytest
 
 # DEMO 2: Cloning Existing UV Project
-git clone <repo-url>
-cd etl-project
+git clone https://github.com/DougWicker/uv-demo.git
+cd uv-demo
 uv sync --locked
 uv run python -m etl_demo.main
 uv run pytest
 
 # DEMO 3: Migrating from requirements.txt
+git clone https://github.com/DougWicker/uv-demo-legacy.git
+cd uv-demo-legacy
 uv pip install -r requirements.txt    # Use existing file
+uv run python transform.py
 uv init my_project                     # When ready to migrate
 uv add pandas                          # Add deps with uv add
 uv lock                                # Generate lock file

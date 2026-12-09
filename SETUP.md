@@ -51,7 +51,7 @@ uv run python main.py
 **Demo 2: Cloning Existing UV Project (1–2 min)**
 
 ```powershell
-git clone https://github.com/YOUR-ORG/uv-demo.git
+git clone https://github.com/DougWicker/uv-demo.git
 cd uv-demo
 uv sync --locked
 uv run python -m etl_demo.main
@@ -74,7 +74,7 @@ uv run pytest
 **Demo 3: Migrating from requirements.txt (1–2 min)**
 
 ```powershell
-git clone https://github.com/YOUR-ORG/uv-demo-legacy.git
+git clone https://github.com/DougWicker/uv-demo-legacy.git
 cd uv-demo-legacy
 
 # Quick option: Use UV with existing requirements.txt
@@ -178,14 +178,14 @@ uv run python main.py
 
 ### Demo 2 (Clone Existing)
 ```powershell
-git clone <url> && cd uv-demo
+git clone https://github.com/DougWicker/uv-demo.git && cd uv-demo
 uv sync --locked
 uv run python -m etl_demo.main && uv run pytest
 ```
 
 ### Demo 3 (Migrate)
 ```powershell
-git clone <url> && cd uv-demo-legacy
+git clone https://github.com/DougWicker/uv-demo-legacy.git && cd uv-demo-legacy
 uv pip install -r requirements.txt
 uv run python transform.py
 ```
