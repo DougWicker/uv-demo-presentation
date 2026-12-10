@@ -93,8 +93,10 @@ Show three real-world workflows using UV.
 
 **Step 1: Initialize project structure**
 ```powershell
+cd C:\Projects
 uv init my_etl_project
 cd my_etl_project
+code .
 ```
 
 **What it creates:**
