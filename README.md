@@ -36,7 +36,7 @@ This folder contains your presenter notes, command reference, FAQ, and session c
 ## ⚡ What is UV & Why It's Better
 
 **UV in one sentence:** 
-One tool that replaces pip, venv, and setup scripts—10–100× faster, with guaranteed reproducibility.
+UV is a CLI tool for Python project, package, dependency and virtual environment management. One tool that replaces pip, venv, and setup scripts. It's written in rust and is 10x + faster. It also ensure guaranteed reproducibility across environments.
 
 **Key upgrades:**
 | Legacy | UV |
